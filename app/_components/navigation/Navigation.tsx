@@ -1,18 +1,11 @@
-import { faCalendarDays, faHouse, faLeaf, faPlus, faTimeline } from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import MoblieNavigation from "./MobileNavigation";
 import PCNavigation from "./PCNavigation";
 
-interface NavigationProps {
-  className?: string
-}
-
-export default function Navigation({ className }: NavigationProps) {
+export default function Navigation() {
   return (
     <>
       <PCNavigation />
-      <nav>
-        asd
-      </nav>
+      <MoblieNavigation />
     </>
   )
 }

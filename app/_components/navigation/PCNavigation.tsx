@@ -3,7 +3,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 export default function PCNavigation() {
   return (
-    <nav className={`flex flex-col bg-white p-8`}>
+    <nav className={`flex-col bg-white p-8 hidden md:flex w-74 shadow-sm border-r border-gray-100`}>
      <h1 className="text-2xl font-bold flex mbe-10">
         <FontAwesomeIcon icon={faLeaf} aria-hidden="true" width={30} className="text-green-500" />
         <span className="ms-2">My Garden</span>
