@@ -13,6 +13,19 @@
   src: url('../fonts/PretendardVariable.woff2') format('woff2-variations');
 }
 
+@theme inline {
+  --color-black-base: #111827;
+  --color-black-700: #112827;
+  --color-gray-400: #6b7280;
+  --color-gray-300: #f9fafb;
+  --color-gray-100: rgb(243 244 246);
+  --color-green-800: #15803D;
+  --color-green-500: #21c55e;
+  --color-green-400: #DCFCE7;
+  --color-green-300: #F0FEF4;
+  --color-blue-300: #EFF6FF;
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
@@ -21,5 +34,7 @@
 }
 
 body {
+  color: var(--color-black-base);
+  background-color: var(--color-gray-300);
   font-family: Pretendard, Arial, Helvetica, sans-serif;
 }
