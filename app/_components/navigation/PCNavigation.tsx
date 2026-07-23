@@ -1,43 +1,54 @@
 'use client'
 
-import { faCalendarDays, faHouse, faLeaf, faPlus, faTimeline } from "@fortawesome/free-solid-svg-icons";
+import { faLeaf } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import SelectModal from "../modal/SelectModal";
-import { useModalstore } from "@/store/useModalStore";
+import { IconProp } from "@fortawesome/fontawesome-svg-core";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import NaviPCButton from "../button/NaviPCButton";
 
-export default function PCNavigation() {
-  const openModal = useModalstore((state) => state.openModal)
+interface menu {
+  title: string
+  icon: IconProp
+  url: string
+}
+
+interface NavigationProps {
+  menu?: menu[]
+}
+
+export default function PCNavigation({ menu }: NavigationProps) {
+  const pathname = usePathname()
 
   return (
     <nav className={`flex-col bg-white p-8 hidden md:flex w-74 shadow-sm border-r border-gray-100`}>
-     <h1 className="text-2xl font-bold flex mbe-10">
+     <h1 className="text-2xl font-bold flex mbe-10 items-center">
         <FontAwesomeIcon icon={faLeaf} aria-hidden="true" width={30} className="text-green-500" />
         <span className="ms-2">My Garden</span>
       </h1>
-      <ul className="text-gray-500 flex-1">
-        <li className="hover:bg-gray-100 rounded-2xl bg-green-300 font-bold text-green-800 cursor-pointer flex px-5 py-4 transition-all">
-          <FontAwesomeIcon icon={faHouse} aria-hidden="true" width={16} className="" />
-          <span className="ms-3">컬렉션 홈</span>
-        </li>
-        <li className="hover:bg-gray-100 rounded-2xl cursor-pointer flex px-5 py-4 transition-all">
-          <FontAwesomeIcon icon={faCalendarDays} aria-hidden="true" width={16} className="" />
-          <span className="ms-3">물주기 달력</span>
-        </li>
-        <li className="hover:bg-gray-100 rounded-2xl cursor-pointer flex px-5 py-4 transition-all">
-          <FontAwesomeIcon icon={faTimeline} aria-hidden="true" width={16} className="" />
-          <span className="ms-3">다이어리</span>
-        </li>
+
+      <ul className="flex flex-col text-gray-500 flex-1 gap-3">
+        {menu?.map((item) => {
+          const currentPathname = pathname === item.url
+
+          return (
+            <li key={item.title} className="">
+              <Link
+                href={item.url}
+                className={`
+                  hover:bg-gray-100 rounded-2xl font-bold cursor-pointer flex px-5 py-4 transition-all items-center
+                 
+                  ${currentPathname ? 'text-green-800 bg-green-400 hover:bg-green-400' : 'bg-white'}
+                `}>
+                <FontAwesomeIcon icon={item.icon} aria-hidden="true" width={16} className={`${currentPathname ? 'text-green-500' : ''}`}/>
+                <span className="ms-3">{item.title}</span>
+              </Link>
+            </li>
+          )
+        })}
       </ul>
-      <button 
-        type="button"
-        className="flex items-center w-full rounded-2xl justify-center py-4 bg-black-700 text-white cursor-pointer"
-        onClick={() => openModal(
-          <SelectModal />
-        )}
-      >
-        <FontAwesomeIcon icon={faPlus} className="text-white me-2" width={14} height={16} />
-        새로 기록하기
-      </button> 
+
+     <NaviPCButton />
     </nav>
   )
 }

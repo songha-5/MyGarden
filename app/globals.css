@@ -23,6 +23,7 @@
   --color-green-500: #21c55e;
   --color-green-400: #DCFCE7;
   --color-green-300: #F0FEF4;
+  --color-blue-300: #EFF6FF;
 }
 
 @media (prefers-color-scheme: dark) {
