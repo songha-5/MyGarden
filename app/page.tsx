@@ -1,4 +1,5 @@
 import Header from "./_components/header/Header";
+import Modal from "./_components/modal/Modal";
 import Navigation from "./_components/navigation/Navigation";
 
 export default function Home() {
@@ -12,6 +13,8 @@ export default function Home() {
           asd
         </div>
       </div>
+
+      <Modal />
     </div>
   );
 }
