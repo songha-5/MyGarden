@@ -1,10 +1,11 @@
 import { useModalstore } from "@/store/useModalStore";
 import { faXmark } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import BaseInput from "../input/BaseInput";
-import BaseNumber from "../input/BaseNumber";
 import AddButton from "../button/AddButton";
 import BaseSelect from "../input/BaseSelect";
+import BaseTextarea from "../input/BaseTextarea";
+import BaseCheckbox from "../input/BaseCheckbox";
+import AddImage from "../input/AddImage";
 
 const plantOption = [
   { title: '식물1', option: '식물1' },
@@ -27,20 +28,14 @@ export default function DiaryModal() {
         </button>
       </div>
 
-      <div className="px-6 pbs-4 pbe-10 ">
+      <div className="px-6 pbs-4 pbe-10">
         <form action="">
-          <BaseSelect label="어떤 식물의 기록인가요?" option={plantOption} />
+          <BaseSelect label="어떤 식물의 기록인가요?" option={plantOption} required/>
+          <BaseCheckbox name="checkWarter" className="mbs-6"/>
+          <BaseTextarea name="diaryContent" label="상태 및 메모" placeholder="오늘 식물의 상태는 어떤가요? 새 잎이 났나요?" className="mbs-4" />
+          <AddImage className="mbs-6" />
 
-
-
-          <BaseInput label="식물 이름 (애칭)" placeholder="예: 무럭이, 몬스테라" lg />
-          <div className="flex gap-4 mbs-6">
-            <BaseInput label="종류 (선택)" placeholder="예: 알로카시아" />
-            <BaseNumber label="물주기 주기" placeholder="7" className="w-50"/>
-          </div>
-          <BaseInput label="마지막으로 물 준 날" date className="mbs-3" />
-
-          <AddButton content="컬렉션에 추가하기" type="submit" className="mbs-14"/>
+          <AddButton content="다이어리 저장하기" type="submit" className="mbs-14" diary/>
         </form>
       </div>
     </div>
