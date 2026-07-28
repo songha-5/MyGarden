@@ -16,7 +16,7 @@ export default function PlantThumbnail() {
             <FontAwesomeIcon icon={faCamera} className="text-gray-400 text-4xl" />
           </div>
           {/* 실제 이미지 */}
-          <Image src={'/flower-pot.png'} alt="이미지등록 썸네일" fill /> 
+          <Image src={'/flower-pot.png'} alt="이미지등록 썸네일" fill className="object-cover" /> 
         </label>
         <input type="file" accept="image/*" id={id} className="sr-only" />
       </div>
