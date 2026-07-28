@@ -39,6 +39,7 @@ input[type="number"] {
   --color-green-300: #F0FEF4;
   --color-blue-300: #EFF6FF;
   --color-blue-400: rgb(219 234 254);
+  --color-blue-700: #3b82f6;
 }
 
 @media (prefers-color-scheme: dark) {
