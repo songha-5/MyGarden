@@ -11,7 +11,7 @@ export default function NaviPCButton() {
   return (
     <button 
       type="button"
-      className="flex items-center w-full rounded-2xl justify-center py-4 bg-black-700 text-white cursor-pointer"
+      className="flex items-center w-full rounded-2xl justify-center py-4 bg-black-700 text-white cursor-pointer hover:bg-black transition-all"
       onClick={() => openModal(
         <SelectModal />
       )}
