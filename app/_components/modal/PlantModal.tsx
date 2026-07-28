@@ -22,12 +22,12 @@ export default function PlantModal() {
         <form action="">
           <PlantThumbnail />
 
-          <BaseInput label="식물 이름 (애칭)" placeholder="예: 무럭이, 몬스테라" lg />
+          <BaseInput label="식물 이름 (애칭)" placeholder="예: 무럭이, 몬스테라" lg required/>
           <div className="flex gap-4 mbs-6">
             <BaseInput label="종류 (선택)" placeholder="예: 알로카시아" />
-            <BaseNumber label="물주기 주기" placeholder="7" className="w-50"/>
+            <BaseNumber label="물주기 주기" placeholder="7" className="w-50" required/>
           </div>
-          <BaseInput label="마지막으로 물 준 날" date className="mbs-3" />
+          <BaseInput label="마지막으로 물 준 날" date className="mbs-3" required/>
 
           <AddButton content="컬렉션에 추가하기" type="submit" className="mbs-14"/>
         </form>

@@ -6,14 +6,15 @@ interface NumberProps {
   placeholder?: string
   onChange?: (e:ChangeEvent<HTMLInputElement>) => void
   className?: string
+  required?: boolean
 }
 
-export default function BaseNumber({ label, value, placeholder, onChange, className }: NumberProps) {
+export default function BaseNumber({ label, value, placeholder, onChange, required, className }: NumberProps) {
   const id = useId()
 
   return (
     <div className={`relative flex flex-col ${className}`}>
-      <label htmlFor={id} className={`text-xs ms-1 mbe-1 font-bold text-gray-400`}>{label}</label>
+      <label htmlFor={id} className={`text-xs ms-1 mbe-1 font-bold text-gray-400`}>{label}{required ? (<span className="text-red-500 ms-1.5">*</span>): ''}</label>
       <input
         id={id}
         type="number"
