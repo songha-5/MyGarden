@@ -1,5 +1,6 @@
 import { useModalstore } from "@/store/useModalStore"
 import PlantModal from "./PlantModal"
+import DiaryModal from "./DiaryModal"
 
 export default function SelectModal() {
   const openModal = useModalstore((state) => state.openModal)
@@ -23,7 +24,13 @@ export default function SelectModal() {
           </div>
         </button>
 
-        <button type="button" className="flex gap-4 items-center w-full p-4 bg-blue-300 rounded-2xl cursor-pointer group hover:bg-blue-400 transition-all">
+        <button
+          type="button"
+          className="flex gap-4 items-center w-full p-4 bg-blue-300 rounded-2xl cursor-pointer group hover:bg-blue-400 transition-all"
+          onClick={() => openModal(
+            <DiaryModal />
+          )}
+        >
           <div className="flex rounded-2xl shadow-sm items-center justify-center w-14 h-14 text-2xl bg-white group-hover:scale-108 transition-all">📝</div>
           <div className="flex-1 text-left">
             <p className="text-lg font-bold">다이어리 기록</p>
