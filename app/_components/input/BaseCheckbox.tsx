@@ -13,8 +13,8 @@ export default function BaseCheckbox({ className, checked, name, onChange }: Che
   const id = useId()
 
   return (
-    <label htmlFor={id} className={`flex items-center border border-blue-400 rounded-2xl bg-[#eff6ff80] px-4 py-5 cursor-pointer ${className}`}>
-      <div className="flex items-center justify-center bg-white rounded-full border border-gray-200 shadow-md shadow-gray-200 w-12 h-12">
+    <label htmlFor={id} className={`flex items-center border border-blue-400 rounded-2xl bg-[#eff6ff80] px-4 py-5 cursor-pointer hover:bg-blue-400 transition-all group ${className}`}>
+      <div className="flex items-center justify-center bg-white rounded-full border border-gray-200 shadow-md shadow-gray-200 w-12 h-12 group-hover:scale-110 transition-all">
         <FontAwesomeIcon icon={faDroplet} className="text-blue-700 text-lg" />
       </div>
 
