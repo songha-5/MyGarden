@@ -5,6 +5,18 @@
   --foreground: #171717;
 }
 
+/* Chrome, Safari, Edge, Opera */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
 @font-face {
   font-family: 'Pretendard';
   font-weight: 45 920;
@@ -15,15 +27,18 @@
 
 @theme inline {
   --color-black-base: #111827;
+  --color-black-800: #374151;
   --color-black-700: #112827;
   --color-gray-400: #6b7280;
   --color-gray-300: #f9fafb;
   --color-gray-100: rgb(243 244 246);
   --color-green-800: #15803D;
+  --color-green-600: #22C55E;
   --color-green-500: #21c55e;
   --color-green-400: #DCFCE7;
   --color-green-300: #F0FEF4;
   --color-blue-300: #EFF6FF;
+  --color-blue-400: rgb(219 234 254);
 }
 
 @media (prefers-color-scheme: dark) {
