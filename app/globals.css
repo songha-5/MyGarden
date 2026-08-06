@@ -40,6 +40,8 @@ input[type="number"] {
   --color-blue-300: #EFF6FF;
   --color-blue-400: rgb(219 234 254);
   --color-blue-700: #3b82f6;
+  --color-red-600: #BE185D;
+  --color-red-200: #FDF2F8;
 }
 
 @media (prefers-color-scheme: dark) {

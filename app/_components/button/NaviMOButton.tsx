@@ -9,7 +9,7 @@ export default function NaviMOButton() {
   return (
     <button
       type="button"
-      className="w-16 h-16 rounded-full bg-black-700 border-4 border-white absolute -top-12 left-1/2 -translate-x-1/2 flex justify-center align-center shadow-sm items-center cursor-pointer"
+      className="w-16 h-16 rounded-full bg-black-700 border-4 border-white absolute -top-12 left-1/2 -translate-x-1/2 flex justify-center align-center shadow-sm items-center cursor-pointer z-10"
       onClick={() => openModal(
         <SelectModal />
       )}
