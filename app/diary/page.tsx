@@ -4,7 +4,7 @@ import Image from "next/image";
 
 export default function Diary() {
   return (
-    <div className="px-9">
+    <div className="px-9 mbs-9 md:mbs-4">
       {/* 타이틀 */}
       <div className="relative w-full">
         <span className="shadow-sm bg-black-base text-white text-xs px-4 py-2 rounded-3xl">2026년 8월 6일</span>
@@ -47,7 +47,6 @@ export default function Diary() {
             </div>
           </div>
         </div>
-
       </div>
     </div>
   )
