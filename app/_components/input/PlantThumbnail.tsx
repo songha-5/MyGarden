@@ -3,7 +3,11 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Image from "next/image";
 import { useId } from "react";
 
-export default function PlantThumbnail() {
+interface ThumbnailProps {
+  name: string
+}
+
+export default function PlantThumbnail({ name }: ThumbnailProps) {
   const id = useId()
 
   return (
@@ -18,7 +22,7 @@ export default function PlantThumbnail() {
           {/* 실제 이미지 */}
           <Image src={'/flower-pot.png'} alt="이미지등록 썸네일" fill className="object-cover" /> 
         </label>
-        <input type="file" accept="image/*" id={id} className="sr-only" />
+        <input type="file" accept="image/*" id={id} className="sr-only" name={name} />
       </div>
       <span className="mbs-3 text-sm font-bold text-black-800">프로필 사진 (선택)</span>
     </div>

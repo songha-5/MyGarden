@@ -36,7 +36,7 @@ export default function PlantModal() {
 
       <div className="px-6 pbs-4 pbe-10 ">
         <form action={handleSubmit}>
-          <PlantThumbnail />
+          <PlantThumbnail name="thumbnail"/>
 
           <BaseInput
             label="식물 이름 (애칭)"
